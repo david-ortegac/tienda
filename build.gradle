@@ -22,9 +22,9 @@ repositories {
 }
 
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-actuator'
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'com.amazonaws.serverless:aws-serverless-java-container-springboot4:3.0.1'
 	compileOnly 'org.projectlombok:lombok'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	runtimeOnly 'com.mysql:mysql-connector-j'
@@ -58,5 +58,19 @@ tasks.register('buildLambdaZip', Zip) {
 	from(sourceSets.main.output)
 	into('lib') {
 		from(configurations.runtimeClasspath)
+	}
+}
+
+tasks.register('lambdaHandler') {
+	group = 'aws'
+	description = 'Prints the AWS Lambda handler class to use in the function configuration'
+	doLast {
+		println ""
+		println "==========================================="
+		println " AWS Lambda Handler"
+		println "==========================================="
+		println " ${project.group}.lambda.StreamLambdaHandler::handleRequest"
+		println "==========================================="
+		println ""
 	}
 }
