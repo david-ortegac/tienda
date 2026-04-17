@@ -10,4 +10,5 @@ public class ProductsDomain {
     private Double precio;
     private String imagen;
     private String categoria;
+    private PersonExternalDomain person;
 }

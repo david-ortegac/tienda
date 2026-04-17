@@ -16,6 +16,7 @@ public interface InfraMapper {
     @Mapping(target = "precio", source = "price")
     @Mapping(target = "imagen", source = "image")
     @Mapping(target = "categoria", source = "category")
+    @Mapping(target="person", ignore = true)
     ProductsDomain toProductsDomain(Products products);
 
     @Mapping(target = "id", source = "id")
@@ -26,9 +27,8 @@ public interface InfraMapper {
     @Mapping(target = "category", source = "categoria")
     Products toProducts(ProductsDomain productsDomain);
 
-    @Mapping(target = "id", ignore = true)
     List<ProductsDomain> toProductsDomainList(List<Products> products);
     
-    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "person", ignore = true)
     List<Products> toProductsList(List<ProductsDomain> productsDomain);
 }

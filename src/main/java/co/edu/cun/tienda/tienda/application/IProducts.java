@@ -5,8 +5,8 @@ import co.edu.cun.tienda.tienda.domain.DTO.ProductsDomain;
 
 public interface IProducts {
     ProductsDomain createProduct(ProductsDomain productsDomain);
-    ProductsDomain getProductById(Long id);
-    ProductsDomain updateProduct(ProductsDomain productsDomain, Long id);
+    ProductsDomain getProductById(Long id, Long personId);
+    ProductsDomain updateProduct(ProductsDomain productsDomain, Long id, Long personId);
     String deleteProduct(Long id);
     PersonExternalDomain getPersonById(Long idPerson);
 } 

@@ -10,4 +10,5 @@ public class AdapterProducts {
     private Double productPrice;
     private String productImage;
     private String productCategory;
+    private PersonExternalAdapter personas;
 }
