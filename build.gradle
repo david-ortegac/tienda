@@ -69,7 +69,7 @@ tasks.register('lambdaHandler') {
 		println "==========================================="
 		println " AWS Lambda Handler"
 		println "==========================================="
-		println " ${project.group}.lambda.StreamLambdaHandler::handleRequest"
+		println " co.edu.cun.tienda.tienda.lambda.StreamLambdaHandler::handleRequest"
 		println "==========================================="
 		println ""
 	}
